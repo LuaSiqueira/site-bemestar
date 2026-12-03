@@ -379,3 +379,14 @@ h3 { font-size: 1.6rem; }
 @media (max-width: 640px) {
   .service-ornament { aspect-ratio: 16 / 6; }
 }
+
+/* Legendas da galeria */
+.gallery-grid button { position: relative; }
+.g-cap {
+  position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px);
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.92); color: var(--cocoa);
+  font-size: .82rem; line-height: 1.2; text-align: left;
+}
+.hero-inset { object-position: 50% 12%; }
+.service-card > img[src*="espaco-massagem"] { object-position: 50% 8%; }
