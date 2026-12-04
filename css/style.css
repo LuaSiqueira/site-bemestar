@@ -198,6 +198,8 @@ h3 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.15; }
   padding-block: clamp(36px, 4vw, 52px); border-bottom: 1px solid var(--line);
 }
 .t-photo { display: none; margin: 0; }
+.t-pro { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--nude-dark); margin-bottom: 10px; }
+.t-head p.t-pro { color: var(--nude-dark); margin-bottom: 10px; }
 .t-head h3 { margin-bottom: 12px; }
 .t-head p { color: var(--ink-2); max-width: 26em; margin-bottom: 22px; }
 .t-list { columns: 2; column-gap: 40px; padding-top: 6px; }
@@ -362,6 +364,8 @@ h3 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.15; }
   .treatment.has-photo .t-list { grid-column: 1 / -1; order: 3; }
   .treatment.has-photo .t-head h3 { font-size: 1.55rem; margin-bottom: 8px; }
   .treatment.has-photo .t-head p { font-size: .95rem; margin-bottom: 14px; }
+  .treatment.has-photo .lk-name { display: none; }
+  .treatment.has-photo .t-head p.t-pro { font-size: .66rem; letter-spacing: .12em; margin-bottom: 8px; }
 
   /* Tratamentos: uma coluna, sem quebras estranhas */
   .t-list { columns: 1; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
