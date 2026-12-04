@@ -30,7 +30,7 @@ Procure por `TODO` no projeto (`Ctrl+Shift+F`).
 
 | O quê | Onde |
 |---|---|
-| WhatsApp de cada especialidade | `js/main.js`, objeto `AGENDA` no topo. Cada área (estética, cílios, sobrancelhas e depilação, cabelo, unhas) tem o seu número. Enquanto um número estiver vazio, o botão daquela área aparece como "Em breve". |
+| WhatsApp das profissionais | `index.html`, seção "Agende com a sua profissional" (procure por `wa.me`). Para incluir outra profissional, copie um `<li>` da lista e troque nome, especialidade e número. |
 | Instagram | Já configurado: @bemestar_centrodebeleza (index.html). |
 | Domínio do site | Troque `https://www.seudominio.com.br` em `index.html`, `robots.txt` e `sitemap.xml`. |
 | Telefone, Instagram e coordenadas no Google | Bloco `application/ld+json` em `index.html` (instruções no comentário logo abaixo dele). |

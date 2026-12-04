@@ -2,17 +2,8 @@
    BemEstar Centro de Beleza e Estética
    ========================================================================== */
 
-/* ---------- AGENDAMENTO: um WhatsApp por especialidade ----------
-   Preencha só com dígitos: 55 + DDD + número. Ex.: "5583999999999".
-   Enquanto um número estiver vazio, o botão daquela especialidade
-   aparece como "Em breve".                                              */
-const AGENDA = {
-  estetica:     { nome: "estética facial e corporal, massagem ou drenagem", whatsapp: "" },
-  cilios:       { nome: "cílios",                                          whatsapp: "" },
-  sobrancelhas: { nome: "sobrancelhas ou depilação",                        whatsapp: "" },
-  cabelo:       { nome: "cabelo ou maquiagem",                              whatsapp: "" },
-  unhas:        { nome: "manicure ou pedicure",                             whatsapp: "" },
-};
+/* Os WhatsApps de cada profissional ficam direto no index.html,
+   na seção "Agende com a sua profissional" (procure por wa.me). */
 
 /* Horário de funcionamento. Índice 0 = domingo. */
 const HORARIOS = [
@@ -30,24 +21,6 @@ const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sáb
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-
-  /* ---------- Botões de agendamento ---------- */
-  $$("[data-agenda]").forEach((a) => {
-    const item = AGENDA[a.dataset.agenda];
-    if (item && item.whatsapp) {
-      const msg = `Olá! Vim pelo site do BemEstar e gostaria de agendar ${item.nome}.`;
-      a.href = `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(msg)}`;
-      a.target = "_blank";
-      a.rel = "noopener";
-    } else if (a.closest(".booking")) {
-      a.textContent = "Em breve";
-      a.classList.add("is-soon");
-      a.removeAttribute("href");
-      a.setAttribute("aria-disabled", "true");
-    } else {
-      a.href = "#agendar";
-    }
-  });
 
   /* ---------- Menu mobile ---------- */
   const toggle = $(".menu-toggle");
