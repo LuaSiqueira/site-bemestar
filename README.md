@@ -32,7 +32,7 @@ Procure por `TODO` no projeto (`Ctrl+Shift+F`).
 |---|---|
 | WhatsApp das profissionais | `index.html`, seção "Agende com a sua profissional" (procure por `wa.me`). Para incluir outra profissional, copie um `<li>` da lista e troque nome, especialidade e número. |
 | Instagram | Já configurado: @bemestar_centrodebeleza (index.html). |
-| Domínio do site | Troque `https://www.seudominio.com.br` em `index.html`, `robots.txt` e `sitemap.xml`. |
+| Domínio do site | Hoje o site usa https://luasiqueira.github.io/site-bemestar. Ao comprar um domínio próprio, troque esse endereço em `index.html`, `robots.txt` e `sitemap.xml`. |
 | Telefone, Instagram e coordenadas no Google | Bloco `application/ld+json` em `index.html` (instruções no comentário logo abaixo dele). |
 
 ## SEO incluído
