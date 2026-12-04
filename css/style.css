@@ -358,6 +358,7 @@ h3 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.15; }
   .treatment.has-photo:nth-child(even) .t-photo { order: 2; }
   .treatment.has-photo .t-photo { display: block; }
   .t-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .t-photo img.wide { aspect-ratio: 1 / 1; }
   .treatment.has-photo .t-list { grid-column: 1 / -1; order: 3; }
   .treatment.has-photo .t-head h3 { font-size: 1.55rem; margin-bottom: 8px; }
   .treatment.has-photo .t-head p { font-size: .95rem; margin-bottom: 14px; }
