@@ -118,10 +118,11 @@ h3 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.15; }
 .lotus-lg { width: 56px; height: 56px; color: var(--nude); margin-bottom: 24px; }
 .site-footer .lotus { color: var(--nude); margin-bottom: 14px; }
 .brand-name { font: 400 1.7rem/1 var(--serif); letter-spacing: -0.01em; }
-.brand-sub { font: 500 .62rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); margin-top: 7px; }
+.brand-sub { font: 500 .62rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); margin-top: 7px; white-space: nowrap; }
 
-.menu { display: flex; align-items: center; gap: 34px; margin-left: auto; }
+.menu { display: flex; align-items: center; gap: 28px; margin-left: auto; }
 .menu a:not(.btn) {
+  white-space: nowrap;
   font-size: .92rem; text-decoration: none; color: var(--ink);
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   padding-block: 4px; transition: background-size .3s;
@@ -175,8 +176,9 @@ h3 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.15; }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 8vw, 128px); align-items: start; }
 .about-text > p:not(.kicker) { color: var(--ink-2); margin-top: 22px; max-width: 32em; }
 .about-text h2 { margin-bottom: 8px; }
-.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
-.pillars strong { display: block; font: 400 1.3rem/1.25 var(--serif); margin-bottom: 6px; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
+.pillars strong { display: block; font: 400 1.3rem/1.25 var(--serif); margin-bottom: 12px; }
+.pillars span { display: block; line-height: 1.6; }
 .pillars span { font-size: .92rem; color: var(--ink-2); }
 .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; padding-top: 32px; border-top: 1px solid var(--line); }
 .figures dt { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); order: 2; margin-top: 8px; }
@@ -291,7 +293,7 @@ h3 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.15; }
    Responsivo
    ========================================================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 1060px) {
   :root { --header-h: 72px; }
   .menu-toggle { display: block; }
   .menu {
@@ -305,6 +307,9 @@ h3 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.15; }
   .menu.open { opacity: 1; visibility: visible; transform: none; }
   .menu a:not(.btn) { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; background: none; }
   .menu .btn { margin-top: 22px; }
+}
+
+@media (max-width: 900px) {
 
   .hero, .contact { grid-template-columns: minmax(0, 1fr); }
   .hero-copy, .contact-text { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
@@ -323,7 +328,7 @@ h3 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.15; }
   .photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .photo-row:not(.row-4) figure:last-child { grid-column: 1 / -1; }
   .photo-row:not(.row-4) figure:last-child img { aspect-ratio: 4 / 3; }
-  .pillars { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .pillars { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .contact-list { grid-template-columns: minmax(0, 1fr); }
   .booking li { flex-wrap: wrap; gap: 12px; }
   .pro { flex: 1 1 100%; }
