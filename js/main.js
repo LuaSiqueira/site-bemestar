@@ -2,16 +2,20 @@
    BemEstar Centro de Beleza e Estética
    ========================================================================== */
 
-/* ---------- CONFIGURAÇÃO: preencha e pronto ----------
-   whatsapp: só dígitos, com 55 + DDD. Ex.: "5583999999999"
-   telefone: como deve aparecer na tela. Ex.: "(83) 99999-9999"
-   instagram: usuário sem @. Ex.: "bemestar.jp"                          */
-const CONFIG = {
-  whatsapp: "",
-  telefone: "",
-  instagram: "",
-  mensagem: "Olá! Vim pelo site e gostaria de agendar um horário no BemEstar.",
+/* ---------- AGENDAMENTO: um WhatsApp por especialidade ----------
+   Preencha só com dígitos: 55 + DDD + número. Ex.: "5583999999999".
+   Enquanto um número estiver vazio, o botão daquela especialidade
+   aparece como "Em breve".                                              */
+const AGENDA = {
+  estetica:     { nome: "estética facial e corporal, massagem ou drenagem", whatsapp: "" },
+  cilios:       { nome: "cílios",                                          whatsapp: "" },
+  sobrancelhas: { nome: "sobrancelhas ou depilação",                        whatsapp: "" },
+  cabelo:       { nome: "cabelo ou maquiagem",                              whatsapp: "" },
+  unhas:        { nome: "manicure ou pedicure",                             whatsapp: "" },
 };
+
+/* Instagram do salão, sem @. Ex.: "bemestar.jp" */
+const INSTAGRAM = "";
 
 /* Horário de funcionamento. Índice 0 = domingo. */
 const HORARIOS = [
@@ -30,31 +34,30 @@ const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sáb
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  /* ---------- Contatos ---------- */
-  if (CONFIG.whatsapp) {
-    const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensagem)}`;
-    $$("[data-whatsapp]").forEach((a) => {
-      a.href = url;
+  /* ---------- Botões de agendamento ---------- */
+  $$("[data-agenda]").forEach((a) => {
+    const item = AGENDA[a.dataset.agenda];
+    if (item && item.whatsapp) {
+      const msg = `Olá! Vim pelo site do BemEstar e gostaria de agendar ${item.nome}.`;
+      a.href = `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(msg)}`;
       a.target = "_blank";
       a.rel = "noopener";
-    });
-    const float = $("[data-float]");
-    if (float) float.hidden = false;
-  }
-  if (CONFIG.instagram) {
+    } else if (a.closest(".booking")) {
+      a.textContent = "Em breve";
+      a.classList.add("is-soon");
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+    } else {
+      a.href = "#agendar";
+    }
+  });
+
+  if (INSTAGRAM) {
     $$("[data-instagram]").forEach((a) => {
-      a.href = `https://www.instagram.com/${CONFIG.instagram}/`;
+      a.href = `https://www.instagram.com/${INSTAGRAM}/`;
       a.target = "_blank";
       a.rel = "noopener";
       a.hidden = false;
-    });
-  }
-  if (CONFIG.telefone) {
-    $$("[data-phone]").forEach((el) => {
-      const link = document.createElement("a");
-      link.href = `tel:+${CONFIG.whatsapp || CONFIG.telefone.replace(/\D/g, "")}`;
-      link.textContent = CONFIG.telefone;
-      el.replaceChildren(link);
     });
   }
 
@@ -70,24 +73,35 @@ const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sáb
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-  /* Borda no cabeçalho ao rolar */
   const header = $(".site-header");
   const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Filtro de serviços ---------- */
-  const filterBtns = $$("[data-filter]");
-  const cards = $$(".service-card");
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const f = btn.dataset.filter;
-      filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      cards.forEach((c) => { c.hidden = f !== "todos" && c.dataset.cat !== f; });
+  /* ---------- Abas de tratamentos ---------- */
+  const tabs = $$('[role="tab"]');
+  const panels = $$('[role="tabpanel"]');
+  const select = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute("aria-controls"); });
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
+  document.querySelector(".panels")?.classList.add("tabs-ready");
+  if (tabs.length) panels.forEach((p) => { p.hidden = p.id !== tabs[0].getAttribute("aria-controls"); });
 
-  /* ---------- Aberto agora / horário de hoje ---------- */
+  /* ---------- Aberto agora ---------- */
   const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
   const now = new Date();
   const hoje = now.getDay();
@@ -107,24 +121,23 @@ const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sáb
       }
     }
   }
-
-  const status = aberto ? `Aberto agora, até as ${h[1]}.` : `Fechado agora. Abre ${proximo}.`;
-  $$("[data-status]").forEach((el) => { el.textContent = status; });
-  $$("[data-status-short]").forEach((el) => { el.textContent = aberto ? "Aberto" : "Fechado"; });
+  $$("[data-status]").forEach((el) => {
+    el.textContent = aberto ? `Aberto agora, até as ${h[1]}.` : `Fechado agora. Abre ${proximo}.`;
+  });
+  $$("[data-status-short]").forEach((el) => { el.textContent = aberto ? "Aberto agora" : "Fechado agora"; });
   $$("[data-status-sub]").forEach((el) => { el.textContent = aberto ? `até as ${h[1]}` : `abre ${proximo}`; });
   if (!aberto) $$(".dot").forEach((d) => d.classList.add("closed"));
   const linhaHoje = $(`.hours tr[data-day="${hoje}"]`);
   if (linhaHoje) linhaHoje.classList.add("today");
 
-  /* ---------- Galeria (lightbox) ---------- */
+  /* ---------- Galeria ampliada ---------- */
   const dialog = $(".lightbox");
   if (dialog && typeof dialog.showModal === "function") {
     const img = $("img", dialog);
-    $$(".gallery-grid button").forEach((btn) => {
+    $$(".gallery button").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const thumb = $("img", btn);
         img.src = btn.dataset.full;
-        img.alt = thumb.alt;
+        img.alt = $("img", btn).alt;
         dialog.showModal();
       });
     });
@@ -132,21 +145,20 @@ const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sáb
     dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
   }
 
-  /* ---------- Mapa: só carrega o Google Maps quando a pessoa pede ---------- */
+  /* ---------- Mapa: carrega o Google Maps só quando pedido ---------- */
   const mapBtn = $("[data-load-map]");
   if (mapBtn) {
     mapBtn.addEventListener("click", () => {
       const iframe = document.createElement("iframe");
       iframe.src = "https://www.google.com/maps?q=" +
-        encodeURIComponent("Av. Pres. Afonso Pena, 920 - Bessa, João Pessoa - PB, 58035-030") +
+        encodeURIComponent("BemEstar Centro de Beleza e Estética, Av. Pres. Afonso Pena, 920 - Bessa, João Pessoa - PB") +
         "&output=embed";
-      iframe.title = "Mapa com a localização do BemEstar no Bessa, João Pessoa";
+      iframe.title = "Localização do BemEstar Centro de Beleza e Estética no mapa";
       iframe.loading = "lazy";
       iframe.referrerPolicy = "no-referrer-when-downgrade";
       $(".map").replaceChildren(iframe);
     });
   }
 
-  /* ---------- Ano no rodapé ---------- */
   $$("[data-year]").forEach((el) => { el.textContent = String(now.getFullYear()); });
 })();
