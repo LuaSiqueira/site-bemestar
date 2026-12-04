@@ -65,6 +65,7 @@
       "addressCountry": "BR"
     },
     "areaServed": "João Pessoa",
+    "sameAs": ["https://www.instagram.com/bemestar_centrodebeleza/"],
     "hasMap": "https://www.google.com/maps/search/?api=1&query=BemEstar+Centro+de+Beleza+e+Est%C3%A9tica+Bessa+Jo%C3%A3o+Pessoa",
     "openingHoursSpecification": [
       {
@@ -89,7 +90,6 @@
   </script>
   <!-- TODO: quando tiver os dados, acrescente ao JSON acima:
        "telephone": "+55 83 9XXXX-XXXX",
-       "sameAs": ["https://www.instagram.com/SEU_PERFIL"],
        "geo": {"@type": "GeoCoordinates", "latitude": 0, "longitude": 0}  (copie do Google Maps) -->
 </head>
 
@@ -114,17 +114,18 @@
       <nav class="menu" id="menu" aria-label="Menu principal">
         <a href="#sobre">Sobre</a>
         <a href="#servicos">Tratamentos</a>
+        <a href="#profissionais">Profissionais</a>
         <a href="#espaco">O espaço</a>
         <a href="#horarios">Horários</a>
         <a href="#contato">Contato</a>
-        <a class="btn btn-dark btn-sm" href="#contato">Agendar</a>
+        <a class="btn btn-dark btn-sm" href="#agendar">Agendar</a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo">
 
-    <!-- ========== HERO ========== -->
+    <!-- ========== 1. ABERTURA ========== -->
     <section class="hero">
       <div class="hero-copy">
         <div class="hero-inner">
@@ -135,7 +136,7 @@
           </h1>
           <p class="hero-lede">Um refúgio no Bessa para cuidar da pele, do corpo e da autoestima, com calma e atenção a cada detalhe.</p>
           <div class="actions">
-            <a class="btn btn-dark" href="#contato">Agendar horário</a>
+            <a class="btn btn-dark" href="#agendar">Agendar horário</a>
             <a class="btn btn-line" href="#servicos">Ver tratamentos</a>
           </div>
         </div>
@@ -160,14 +161,14 @@
       </div>
     </section>
 
-    <!-- ========== SOBRE ========== -->
+    <!-- ========== 2. SOBRE ========== -->
     <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
       <div class="container about-grid">
         <div class="about-text">
           <p class="kicker">Sobre nós</p>
-          <h2 id="sobre-titulo">Um espaço pensado para você desacelerar</h2>
-          <p>No BemEstar Centro de Beleza e Estética, beleza e bem-estar caminham juntos. Cada especialidade tem a sua profissional e a sua sala, para que o seu momento aconteça com privacidade e tranquilidade.</p>
-          <p>Da estética facial e corporal às massagens, dos cílios às sobrancelhas, do cabelo às unhas: todos os cuidados em um só endereço.</p>
+          <h2 id="sobre-titulo">Beleza e bem-estar em um só lugar</h2>
+          <p>O BemEstar Centro de Beleza e Estética fica no Bessa, em João Pessoa, e reúne em um mesmo endereço estética facial e corporal, massagens, cílios, sobrancelhas, depilação, cabelo e unhas.</p>
+          <p>Cada especialidade é atendida por uma profissional dedicada a ela, em salas reservadas, para que você seja cuidada com tranquilidade e privacidade.</p>
           <ul class="pillars">
             <li><strong>Atendimento individual</strong><span>Tempo dedicado só a você.</span></li>
             <li><strong>Salas reservadas</strong><span>Privacidade em cada cuidado.</span></li>
@@ -185,7 +186,7 @@
       </div>
     </section>
 
-    <!-- ========== TRATAMENTOS ========== -->
+    <!-- ========== 3. TRATAMENTOS ========== -->
     <section class="section services" id="servicos" aria-labelledby="servicos-titulo">
       <div class="container">
         <div class="section-head">
@@ -193,111 +194,108 @@
             <p class="kicker">Tratamentos</p>
             <h2 id="servicos-titulo">Nossos tratamentos</h2>
           </div>
-          <p>Cuidados pensados para cada momento, do rosto ao corpo. Valores e horários disponíveis são informados no agendamento.</p>
+          <p>Conheça os cuidados oferecidos em cada especialidade. Valores e horários disponíveis são informados no agendamento.</p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Áreas de tratamento">
-          <button type="button" role="tab" id="tab-rosto" aria-controls="p-rosto" aria-selected="true">Estética facial</button>
-          <button type="button" role="tab" id="tab-corpo" aria-controls="p-corpo" aria-selected="false" tabindex="-1">Estética corporal</button>
-          <button type="button" role="tab" id="tab-massagem" aria-controls="p-massagem" aria-selected="false" tabindex="-1">Massagens e spa</button>
-          <button type="button" role="tab" id="tab-olhar" aria-controls="p-olhar" aria-selected="false" tabindex="-1">Cílios e sobrancelhas</button>
-          <button type="button" role="tab" id="tab-cabelo" aria-controls="p-cabelo" aria-selected="false" tabindex="-1">Cabelo e unhas</button>
-          <button type="button" role="tab" id="tab-depilacao" aria-controls="p-depilacao" aria-selected="false" tabindex="-1">Depilação</button>
-        </div>
-
-        <div class="panels">
-          <article class="panel" id="p-rosto" role="tabpanel" aria-labelledby="tab-rosto">
-            <img class="pos-bottom" src="img/espaco-massagem-e-drenagem-640.webp" width="640" height="1227" alt="Sala de estética facial e corporal do BemEstar" loading="lazy" decoding="async">
-            <div class="panel-body">
-              <h3>Estética facial e lábios</h3>
-              <p>Pele luminosa, uniforme e cuidada. Protocolos que limpam, renovam e devolvem o viço natural do rosto, com atenção especial aos lábios.</p>
-              <ul class="list">
-                <li>Limpeza de pele</li><li>Cuidados com a pele</li><li>Peeling de diamante</li><li>Dermaplaning</li><li>Rejuvenescimento facial</li><li>Flaciall</li><li>Hidragloss</li><li>Hidratação labial</li><li>Micro labial</li>
-              </ul>
-              <a class="link" href="#contato" data-agenda="estetica">Agendar estética</a>
+        <div class="treatments">
+          <article class="treatment">
+            <div class="t-head">
+              <h3>Estética facial</h3>
+              <p>Limpeza, renovação e rejuvenescimento da pele do rosto, além de cuidados para os lábios.</p>
+              <a class="link" href="#agendar" data-agenda="estetica">Agendar</a>
             </div>
+            <ul class="t-list"><li>Limpeza de pele</li><li>Cuidados com a pele</li><li>Peeling de diamante</li><li>Dermaplaning</li><li>Rejuvenescimento facial</li><li>Flaciall</li><li>Hidragloss</li><li>Hidratação labial</li><li>Micro labial</li></ul>
           </article>
 
-          <article class="panel" id="p-corpo" role="tabpanel" aria-labelledby="tab-corpo">
-            <img class="pos-top" src="img/espaco-massagem-e-drenagem-640.webp" width="640" height="1227" alt="Sala de estética corporal com lustre dourado" loading="lazy" decoding="async">
-            <div class="panel-body">
+          <article class="treatment">
+            <div class="t-head">
               <h3>Estética corporal</h3>
-              <p>Tecnologia a favor do seu corpo. Tratamentos que modelam, firmam e devolvem a sensação de leveza.</p>
-              <ul class="list">
-                <li>Redução de medidas</li><li>Mega Contour</li><li>Heccus Turbo</li><li>Radiofrequência</li><li>Ultrassom para gordura e flacidez</li><li>Rejuvenescimento corporal</li><li>Tratamento para estrias</li><li>Detox corporal</li><li>Manta térmica</li>
-              </ul>
-              <a class="link" href="#contato" data-agenda="estetica">Agendar estética</a>
+              <p>Tratamentos com tecnologia para redução de medidas, flacidez, gordura localizada e estrias.</p>
+              <a class="link" href="#agendar" data-agenda="estetica">Agendar</a>
             </div>
+            <ul class="t-list"><li>Redução de medidas</li><li>Mega Contour</li><li>Heccus Turbo</li><li>Radiofrequência</li><li>Ultrassom para gordura e flacidez</li><li>Rejuvenescimento corporal</li><li>Tratamento para estrias</li><li>Detox corporal</li><li>Manta térmica</li></ul>
           </article>
 
-          <article class="panel" id="p-massagem" role="tabpanel" aria-labelledby="tab-massagem">
-            <img src="img/escalda-pes-spa-640.webp" width="640" height="1023" alt="Escalda-pés com sais e argila no espaço de massagem e spa" loading="lazy" decoding="async">
-            <div class="panel-body">
-              <h3>Massagens e spa</h3>
-              <p>Um intervalo só seu. Toques que aliviam a tensão, desincham e renovam a energia.</p>
-              <ul class="list">
-                <li>Drenagem linfática</li><li>Massagem modeladora</li><li>Massagem HD</li><li>Massagem relaxante com pedras quentes</li><li>Spa relaxante</li>
-              </ul>
-              <a class="link" href="#contato" data-agenda="estetica">Agendar massagem</a>
+          <article class="treatment">
+            <div class="t-head">
+              <h3>Massagens e drenagem</h3>
+              <p>Massagens relaxantes e modeladoras, drenagem linfática e momentos de spa.</p>
+              <a class="link" href="#agendar" data-agenda="estetica">Agendar</a>
             </div>
+            <ul class="t-list"><li>Drenagem linfática</li><li>Massagem modeladora</li><li>Massagem HD</li><li>Massagem relaxante com pedras quentes</li><li>Spa relaxante</li></ul>
           </article>
 
-          <article class="panel" id="p-olhar" role="tabpanel" aria-labelledby="tab-olhar">
-            <img src="img/profissional-de-cilios-640.webp" width="640" height="626" alt="Profissional de cílios do BemEstar trabalhando com lupa de precisão" loading="lazy" decoding="async">
-            <div class="panel-body">
-              <h3>Cílios e sobrancelhas</h3>
-              <p>O olhar emoldurado com delicadeza. Técnicas precisas que realçam a sua beleza natural.</p>
-              <ul class="list">
-                <li>Extensão de cílios</li><li>Alongamento de cílios</li><li>Lash lifting</li><li>Brow lamination</li><li>Design de sobrancelhas</li><li>Design de sobrancelhas com linha</li><li>Micropigmentação fio a fio</li><li>Embelezamento do olhar</li>
-              </ul>
-              <p class="links"><a class="link" href="#contato" data-agenda="cilios">Agendar cílios</a><a class="link" href="#contato" data-agenda="sobrancelhas">Agendar sobrancelhas</a></p>
+          <article class="treatment">
+            <div class="t-head">
+              <h3>Cílios</h3>
+              <p>Extensão, alongamento e lifting para um olhar mais marcante.</p>
+              <a class="link" href="#agendar" data-agenda="cilios">Agendar</a>
             </div>
+            <ul class="t-list"><li>Extensão de cílios</li><li>Alongamento de cílios</li><li>Lash lifting</li><li>Embelezamento do olhar</li></ul>
           </article>
 
-          <article class="panel" id="p-cabelo" role="tabpanel" aria-labelledby="tab-cabelo">
-            <img src="img/cabelo-escova-e-mechas-640.webp" width="640" height="767" alt="Cabelo loiro com mechas e escova feitos no BemEstar" loading="lazy" decoding="async">
-            <div class="panel-body">
-              <h3>Cabelo, maquiagem e unhas</h3>
-              <p>Do cuidado de todos os dias às ocasiões especiais, com acabamento impecável.</p>
-              <ul class="list">
-                <li>Escova</li><li>Penteados</li><li>Maquiagem</li><li>Manicure</li><li>Pedicure</li>
-              </ul>
-              <p class="links"><a class="link" href="#contato" data-agenda="cabelo">Agendar cabelo</a><a class="link" href="#contato" data-agenda="unhas">Agendar unhas</a></p>
+          <article class="treatment">
+            <div class="t-head">
+              <h3>Sobrancelhas e depilação</h3>
+              <p>Design, laminação e micropigmentação de sobrancelhas, e depilação com cera ou linha.</p>
+              <a class="link" href="#agendar" data-agenda="sobrancelhas">Agendar</a>
             </div>
+            <ul class="t-list"><li>Design de sobrancelhas</li><li>Design de sobrancelhas com linha</li><li>Brow lamination</li><li>Micropigmentação fio a fio</li><li>Depilação com cera quente</li><li>Depilação com cera</li><li>Depilação com linha</li></ul>
           </article>
 
-          <article class="panel" id="p-depilacao" role="tabpanel" aria-labelledby="tab-depilacao">
-            <img src="img/sala-de-depilacao-maca-640.webp" width="640" height="640" alt="Sala de depilação e sobrancelhas do BemEstar" loading="lazy" decoding="async">
-            <div class="panel-body">
-              <h3>Depilação</h3>
-              <p>Pele lisa e macia, com a técnica ideal para cada área e cada tipo de pele.</p>
-              <ul class="list">
-                <li>Depilação com cera quente</li><li>Depilação com cera</li><li>Depilação com linha</li>
-              </ul>
-              <a class="link" href="#contato" data-agenda="sobrancelhas">Agendar depilação</a>
+          <article class="treatment">
+            <div class="t-head">
+              <h3>Cabelo e maquiagem</h3>
+              <p>Escova, penteados e maquiagem para o dia a dia e para ocasiões especiais.</p>
+              <a class="link" href="#agendar" data-agenda="cabelo">Agendar</a>
             </div>
+            <ul class="t-list"><li>Escova</li><li>Penteados</li><li>Maquiagem</li></ul>
+          </article>
+
+          <article class="treatment">
+            <div class="t-head">
+              <h3>Manicure e pedicure</h3>
+              <p>Cuidado completo para as mãos e os pés.</p>
+              <a class="link" href="#agendar" data-agenda="unhas">Agendar</a>
+            </div>
+            <ul class="t-list"><li>Manicure</li><li>Pedicure</li></ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ========== ESPAÇO ========== -->
+    <!-- ========== 4. PROFISSIONAIS ========== -->
+    <section class="section work" id="profissionais" aria-labelledby="work-titulo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Profissionais</p>
+            <h2 id="work-titulo">Uma especialista para cada área</h2>
+          </div>
+          <p>Cada especialidade tem a sua profissional. Veja algumas delas em atendimento e um dos trabalhos de cabelo feitos no salão.</p>
+        </div>
+        <div class="photo-row">
+          <figure><img src="img/profissional-de-cilios-640.webp" width="640" height="626" alt="Profissional de cílios do BemEstar em atendimento" loading="lazy" decoding="async"><figcaption>Cílios</figcaption></figure>
+          <figure><img src="img/profissional-de-sobrancelhas-e-depilacao-640.webp" width="640" height="640" alt="Profissional de sobrancelhas e depilação do BemEstar em atendimento" loading="lazy" decoding="async"><figcaption>Sobrancelhas e depilação</figcaption></figure>
+          <figure><img src="img/cabelo-escova-e-mechas-640.webp" width="640" height="767" alt="Cabelo loiro com mechas e escova feitos no BemEstar" loading="lazy" decoding="async"><figcaption>Cabelo</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. O ESPAÇO ========== -->
     <section class="section space" id="espaco" aria-labelledby="espaco-titulo">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="kicker">O espaço</p>
-            <h2 id="espaco-titulo">Cada detalhe pensado para o seu conforto</h2>
+            <h2 id="espaco-titulo">Salas reservadas para cada atendimento</h2>
           </div>
-          <p>Ambientes acolhedores, luz suave e salas reservadas para cada atendimento.</p>
+          <p>Ambientes acolhedores e iluminação suave. Toque em uma foto para ampliar.</p>
         </div>
-
-        <div class="gallery">
-          <figure class="g-a"><button type="button" data-full="img/entrada-do-salao-1200.webp"><img src="img/entrada-do-salao-640.webp" width="640" height="640" alt="Entrada do salão com poltronas, plantas e flores" loading="lazy" decoding="async"></button><figcaption>Entrada</figcaption></figure>
-          <figure class="g-b"><button type="button" data-full="img/espaco-massagem-e-drenagem-1200.webp"><img src="img/espaco-massagem-e-drenagem-640.webp" width="640" height="1227" alt="Sala de massagem e drenagem com lustre dourado" loading="lazy" decoding="async"></button><figcaption>Massagem e drenagem</figcaption></figure>
-          <figure class="g-c"><button type="button" data-full="img/sala-de-depilacao-maca-1200.webp"><img src="img/sala-de-depilacao-maca-640.webp" width="640" height="640" alt="Sala de depilação e sobrancelhas com maca" loading="lazy" decoding="async"></button><figcaption>Depilação e sobrancelhas</figcaption></figure>
-          <figure class="g-d"><button type="button" data-full="img/sala-de-depilacao-e-sobrancelhas-1200.webp"><img src="img/sala-de-depilacao-e-sobrancelhas-640.webp" width="640" height="640" alt="Sala de depilação e sobrancelhas com sofá rosé e certificados" loading="lazy" decoding="async"></button><figcaption>Atendimento e certificados</figcaption></figure>
-          <figure class="g-e"><button type="button" data-full="img/escalda-pes-spa-1200.webp"><img src="img/escalda-pes-spa-640.webp" width="640" height="1023" alt="Escalda-pés no espaço de massagem e spa" loading="lazy" decoding="async"></button><figcaption>Spa</figcaption></figure>
+        <div class="photo-row gallery">
+          <figure><button type="button" data-full="img/sala-de-depilacao-maca-1200.webp"><img src="img/sala-de-depilacao-maca-640.webp" width="640" height="640" alt="Sala de depilação e sobrancelhas com maca" loading="lazy" decoding="async"></button><figcaption>Sala de depilação e sobrancelhas</figcaption></figure>
+          <figure><button type="button" data-full="img/sala-de-depilacao-e-sobrancelhas-1200.webp"><img src="img/sala-de-depilacao-e-sobrancelhas-640.webp" width="640" height="640" alt="Sala de depilação e sobrancelhas com sofá rosé" loading="lazy" decoding="async"></button><figcaption>Sala de depilação e sobrancelhas</figcaption></figure>
+          <figure><button type="button" data-full="img/escalda-pes-spa-1200.webp"><img src="img/escalda-pes-spa-640.webp" width="640" height="1023" alt="Escalda-pés no espaço de massagem e drenagem" loading="lazy" decoding="async"></button><figcaption>Espaço de massagem e drenagem</figcaption></figure>
         </div>
       </div>
 
@@ -307,21 +305,7 @@
       </dialog>
     </section>
 
-    <!-- ========== PROFISSIONAIS ========== -->
-    <section class="section work" aria-labelledby="work-titulo">
-      <div class="container work-grid">
-        <div class="work-text">
-          <p class="kicker">Nossas profissionais</p>
-          <h2 id="work-titulo">Mãos especialistas</h2>
-          <p>Cada área tem a sua profissional, dedicada exclusivamente àquela especialidade.</p>
-        </div>
-        <figure><img src="img/profissional-de-cilios-640.webp" width="640" height="626" alt="Profissional de cílios do BemEstar" loading="lazy" decoding="async"><figcaption>Cílios</figcaption></figure>
-        <figure><img src="img/profissional-de-sobrancelhas-e-depilacao-640.webp" width="640" height="640" alt="Profissional de sobrancelhas e depilação do BemEstar" loading="lazy" decoding="async"><figcaption>Sobrancelhas e depilação</figcaption></figure>
-        <figure><img src="img/cabelo-escova-e-mechas-640.webp" width="640" height="767" alt="Trabalho de cabelo com mechas loiras feito no BemEstar" loading="lazy" decoding="async"><figcaption>Cabelo</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- ========== AVALIAÇÕES + HORÁRIOS ========== -->
+    <!-- ========== 6. HORÁRIOS ========== -->
     <section class="section info" aria-label="Horários de atendimento">
       <div class="container info-grid">
         <div class="hours-intro">
@@ -347,7 +331,7 @@
       </div>
     </section>
 
-    <!-- ========== PERGUNTAS ========== -->
+    <!-- ========== 7. DÚVIDAS ========== -->
     <section class="section faq" aria-labelledby="faq-titulo">
       <div class="container faq-grid">
         <div>
@@ -365,7 +349,7 @@
           </details>
           <details>
             <summary>Como faço para agendar?</summary>
-            <p>Na seção “Reserve o seu momento”, escolha a especialidade. Cada botão abre o WhatsApp da profissional responsável por aquele atendimento.</p>
+            <p>Na seção de agendamento, no fim da página, escolha a especialidade. Cada botão abre o WhatsApp da profissional responsável por aquele atendimento.</p>
           </details>
           <details>
             <summary>Quais tratamentos de estética corporal vocês oferecem?</summary>
@@ -375,25 +359,27 @@
       </div>
     </section>
 
-    <!-- ========== CONTATO ========== -->
+    <!-- ========== 8. AGENDAMENTO E LOCALIZAÇÃO ========== -->
     <section class="contact" id="contato" aria-labelledby="contato-titulo">
       <div class="contact-text">
         <div class="contact-inner">
           <svg class="lotus lotus-lg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#lotus"/></svg>
           <p class="kicker">Agendamento</p>
           <h2 id="contato-titulo">Reserve o seu momento</h2>
-          <p class="contact-lede">Escolha o cuidado que deseja e fale diretamente com a profissional responsável.</p>
+          <p class="contact-lede">Escolha a especialidade e fale diretamente com a profissional responsável pelo atendimento.</p>
           <ul class="booking" id="agendar">
-            <li><span>Estética facial e corporal, massagens e drenagem</span><a class="btn btn-light btn-sm" href="#contato" data-agenda="estetica">Agendar</a></li>
-            <li><span>Cílios</span><a class="btn btn-light btn-sm" href="#contato" data-agenda="cilios">Agendar</a></li>
-            <li><span>Sobrancelhas e depilação</span><a class="btn btn-light btn-sm" href="#contato" data-agenda="sobrancelhas">Agendar</a></li>
-            <li><span>Cabelo, escova, penteados e maquiagem</span><a class="btn btn-light btn-sm" href="#contato" data-agenda="cabelo">Agendar</a></li>
-            <li><span>Manicure e pedicure</span><a class="btn btn-light btn-sm" href="#contato" data-agenda="unhas">Agendar</a></li>
+            <li><span>Estética facial e corporal</span><a class="btn btn-light btn-sm" href="#agendar" data-agenda="estetica">Agendar</a></li>
+            <li><span>Massagens e drenagem</span><a class="btn btn-light btn-sm" href="#agendar" data-agenda="estetica">Agendar</a></li>
+            <li><span>Cílios</span><a class="btn btn-light btn-sm" href="#agendar" data-agenda="cilios">Agendar</a></li>
+            <li><span>Sobrancelhas e depilação</span><a class="btn btn-light btn-sm" href="#agendar" data-agenda="sobrancelhas">Agendar</a></li>
+            <li><span>Cabelo e maquiagem</span><a class="btn btn-light btn-sm" href="#agendar" data-agenda="cabelo">Agendar</a></li>
+            <li><span>Manicure e pedicure</span><a class="btn btn-light btn-sm" href="#agendar" data-agenda="unhas">Agendar</a></li>
           </ul>
-          <a class="btn btn-line-light" href="#contato" data-instagram hidden>Instagram</a>
+          <a class="btn btn-line-light" href="https://www.instagram.com/bemestar_centrodebeleza/" target="_blank" rel="noopener">Ver o Instagram</a>
           <address class="contact-list">
             <div><span>Endereço</span><p>Av. Pres. Afonso Pena, 920, Casa A<br>Bessa, João Pessoa - PB, 58035-030</p></div>
             <div><span>Horário</span><p>Terça a sábado, 08:30 às 18:00</p></div>
+            <div><span>Instagram</span><p><a href="https://www.instagram.com/bemestar_centrodebeleza/" target="_blank" rel="noopener">@bemestar_centrodebeleza</a></p></div>
           </address>
           <p class="route-links">
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Pres.+Afonso+Pena,+920,+Bessa,+Jo%C3%A3o+Pessoa,+PB,+58035-030" target="_blank" rel="noopener">Rotas no Google Maps</a>
@@ -402,7 +388,7 @@
         </div>
       </div>
       <div class="map">
-        <img src="img/sala-de-depilacao-e-sobrancelhas-1200.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+        <img src="img/entrada-do-salao-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
         <button class="btn btn-light map-btn" type="button" data-load-map>Ver localização no mapa</button>
       </div>
     </section>
@@ -416,7 +402,7 @@
         <p>Centro de Beleza e Estética</p>
       </div>
       <p>Av. Pres. Afonso Pena, 920, Casa A<br>Bessa, João Pessoa - PB, 58035-030</p>
-      <p>Terça a sábado, 08:30 às 18:00<br>Domingo e segunda, fechado</p>
+      <p>Terça a sábado, 08:30 às 18:00<br>Domingo e segunda, fechado<br><a href="https://www.instagram.com/bemestar_centrodebeleza/" target="_blank" rel="noopener">@bemestar_centrodebeleza</a></p>
     </div>
     <div class="container footer-bottom">
       <p>© <span data-year>2026</span> BemEstar Centro de Beleza e Estética</p>

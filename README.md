@@ -9,7 +9,7 @@ HTML, CSS e JavaScript puros: sem framework, sem build e sem dependências. Abre
 ├── index.html          Página única (todas as seções)
 ├── 404.html            Página de erro
 ├── css/style.css       Estilos (paleta, tipografia, layout responsivo)
-├── js/main.js          Agendamento por especialidade, menu mobile, abas de tratamentos, "aberto agora", galeria, mapa
+├── js/main.js          Agendamento por especialidade, menu mobile, "aberto agora", galeria, mapa
 ├── img/                Fotos em WebP (640 e 1200 px) + imagem de compartilhamento
 ├── favicon.svg         Flor de lótus, símbolo do salão
 ├── apple-touch-icon.png
@@ -31,7 +31,7 @@ Procure por `TODO` no projeto (`Ctrl+Shift+F`).
 | O quê | Onde |
 |---|---|
 | WhatsApp de cada especialidade | `js/main.js`, objeto `AGENDA` no topo. Cada área (estética, cílios, sobrancelhas e depilação, cabelo, unhas) tem o seu número. Enquanto um número estiver vazio, o botão daquela área aparece como "Em breve". |
-| Instagram | `js/main.js`, constante `INSTAGRAM`. |
+| Instagram | Já configurado: @bemestar_centrodebeleza (index.html). |
 | Domínio do site | Troque `https://www.seudominio.com.br` em `index.html`, `robots.txt` e `sitemap.xml`. |
 | Telefone, Instagram e coordenadas no Google | Bloco `application/ld+json` em `index.html` (instruções no comentário logo abaixo dele). |
 

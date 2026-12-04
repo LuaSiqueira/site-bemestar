@@ -14,9 +14,6 @@ const AGENDA = {
   unhas:        { nome: "manicure ou pedicure",                             whatsapp: "" },
 };
 
-/* Instagram do salão, sem @. Ex.: "bemestar.jp" */
-const INSTAGRAM = "";
-
 /* Horário de funcionamento. Índice 0 = domingo. */
 const HORARIOS = [
   null,               // domingo
@@ -52,15 +49,6 @@ const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sáb
     }
   });
 
-  if (INSTAGRAM) {
-    $$("[data-instagram]").forEach((a) => {
-      a.href = `https://www.instagram.com/${INSTAGRAM}/`;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.hidden = false;
-    });
-  }
-
   /* ---------- Menu mobile ---------- */
   const toggle = $(".menu-toggle");
   const menu = $("#menu");
@@ -77,29 +65,6 @@ const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sáb
   const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  /* ---------- Abas de tratamentos ---------- */
-  const tabs = $$('[role="tab"]');
-  const panels = $$('[role="tabpanel"]');
-  const select = (tab, focus) => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute("aria-controls"); });
-    if (focus) tab.focus();
-    tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => select(t));
-    t.addEventListener("keydown", (e) => {
-      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
-    });
-  });
-  document.querySelector(".panels")?.classList.add("tabs-ready");
-  if (tabs.length) panels.forEach((p) => { p.hidden = p.id !== tabs[0].getAttribute("aria-controls"); });
 
   /* ---------- Aberto agora ---------- */
   const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
